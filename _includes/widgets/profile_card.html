@@ -13,6 +13,7 @@
                             {{ position.name }}<br/>
                             {% endfor %}
                         </p>
+                        {% comment %} a div, not a p: the bio contains a table, a div and an image, which a p can't hold {% endcomment %}
                         <div class="text-profile-bio mt-3">
                             {{ site.data.profile.short_bio }}
                         </div>
@@ -83,6 +84,12 @@
                         {% if site.data.profile.orcid %}
                         <a class="pr-3 no-break" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}">
                             <i class="fab fa-orcid"></i> ORCID
+                        </a>
+                        {% endif %}
+
+                        {% if site.data.profile.letterboxd %}
+                        <a class="pr-3 no-break" target="_blank" href="{{ site.data.profile.letterboxd }}">
+                            <i class="fab fa-letterboxd"></i> Letterboxd
                         </a>
                         {% endif %}
                     </div>
